@@ -33,6 +33,14 @@ public class Patient {
     @OneToMany(mappedBy = "patient", cascade = CascadeType.ALL)
     private List<Prescription> prescriptions = new ArrayList<>();
     
+    @PrePersist
+    public void generatePatientId() {
+        if (this.patientId == null || this.patientId.trim().isEmpty()) {
+            // Generate patient ID as P followed by current timestamp or something
+            this.patientId = "P" + System.currentTimeMillis();
+        }
+    }
+    
     // Manual getter for Lombok build issues
     public Long getId() { return id; }
 }

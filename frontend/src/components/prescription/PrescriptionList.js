@@ -68,7 +68,6 @@ const PrescriptionList = () => {
               <th>Prescription ID</th>
               <th>Visit Date</th>
               <th>Patient Name</th>
-              <th>Doctor</th>
               <th>Actions</th>
             </tr>
           </thead>
@@ -78,7 +77,6 @@ const PrescriptionList = () => {
                 <td>{prescription.prescriptionId}</td>
                 <td>{formatDate(prescription.visitDate)}</td>
                 <td>{prescription.patientName || `Patient #${prescription.patientId}`}</td>
-                <td>{prescription.doctorName || `Doctor #${prescription.doctorId}`}</td>
                 <td>
                   <Link to={`/prescriptions/view/${prescription.id}`}>
                     <Button variant="info" size="sm" className="me-2">View</Button>

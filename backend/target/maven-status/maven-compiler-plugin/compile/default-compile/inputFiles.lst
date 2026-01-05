@@ -11,8 +11,6 @@ C:\Prescription_Hospital\backend\src\main\java\com\hospital\prescription\reposit
 C:\Prescription_Hospital\backend\src\main\java\com\hospital\prescription\model\Patient.java
 C:\Prescription_Hospital\backend\src\main\java\com\hospital\prescription\dto\PrescriptionDTO.java
 C:\Prescription_Hospital\backend\src\main\java\com\hospital\prescription\controller\PatientController.java
-C:\Prescription_Hospital\backend\src\main\java\com\hospital\prescription\model\Doctor.java
-C:\Prescription_Hospital\backend\src\main\java\com\hospital\prescription\repository\DoctorRepository.java
 C:\Prescription_Hospital\backend\src\main\java\com\hospital\prescription\dto\MedicineDTO.java
 C:\Prescription_Hospital\backend\src\main\java\com\hospital\prescription\dto\PrescriptionItemDTO.java
 C:\Prescription_Hospital\backend\src\main\java\com\hospital\prescription\model\Prescription.java

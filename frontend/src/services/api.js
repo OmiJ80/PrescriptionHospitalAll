@@ -1,11 +1,21 @@
 import axios from 'axios';
 
-const API_URL = 'http://localhost:8081/api';
+const resolveApiBase = () => {
+  if (typeof window !== 'undefined') {
+    const host = window.location.hostname;
+    if (host.endsWith('vercel.app')) return '/api';
+  }
+  const envUrl = process.env.REACT_APP_API_URL;
+  if (envUrl) return envUrl;
+  return process.env.NODE_ENV === 'production' ? '/api' : 'http://localhost:8081/api';
+};
+const API_URL = resolveApiBase();
 
 const apiClient = axios.create({
   baseURL: API_URL,
   headers: {
-    'Content-Type': 'application/json'
+    'Content-Type': 'application/json',
+    'ngrok-skip-browser-warning': 'true'
   }
 });
 

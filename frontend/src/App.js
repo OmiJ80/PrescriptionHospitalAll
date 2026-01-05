@@ -26,7 +26,7 @@ const Home = () => (
   <div className="container mt-4">
     <h1 className="text-center mb-4">Welcome to Hospital Prescription System</h1>
     <div className="row">
-      <div className="col-md-4">
+      <div className="col-md-3">
         <div className="card mb-4">
           <div className="card-body">
             <h5 className="card-title">Patient Management</h5>
@@ -35,7 +35,7 @@ const Home = () => (
           </div>
         </div>
       </div>
-      <div className="col-md-4">
+      <div className="col-md-3">
         <div className="card mb-4">
           <div className="card-body">
             <h5 className="card-title">Medicine Database</h5>
@@ -44,7 +44,7 @@ const Home = () => (
           </div>
         </div>
       </div>
-      <div className="col-md-4">
+      <div className="col-md-3">
         <div className="card mb-4">
           <div className="card-body">
             <h5 className="card-title">Prescription Management</h5>

@@ -135,7 +135,7 @@ const PrescriptionForm = () => {
             ))}
           </Form.Select>
         </Form.Group>
-        
+
         <Form.Group className="mb-3">
           <Form.Label>Date</Form.Label>
           <Form.Control

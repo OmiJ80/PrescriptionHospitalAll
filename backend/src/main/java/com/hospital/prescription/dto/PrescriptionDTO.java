@@ -18,7 +18,7 @@ public class PrescriptionDTO {
     private Long id;
     private String prescriptionId;
     private Long patientId;
-    private Long doctorId;
+    private String patientName;
     private LocalDate visitDate;
     private String notes;
     private List<PrescriptionItemDTO> prescriptionItems;

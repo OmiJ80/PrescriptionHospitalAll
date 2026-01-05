@@ -18,20 +18,16 @@ const PrescriptionPrint = () => {
     const fetchData = async () => {
       try {
         setLoading(true);
-        console.log('Fetching prescription with ID:', id);
         const prescriptionRes = await api.getPrescriptionById(id);
         
         if (!prescriptionRes.data) {
           throw new Error('No prescription data returned');
         }
         
-        console.log('Prescription data:', prescriptionRes.data);
         setPrescription(prescriptionRes.data);
         
         if (prescriptionRes.data && prescriptionRes.data.patientId) {
-          console.log('Fetching patient with ID:', prescriptionRes.data.patientId);
           const patientRes = await api.getPatientById(prescriptionRes.data.patientId);
-          console.log('Patient data:', patientRes.data);
           setPatient(patientRes.data);
         }
         

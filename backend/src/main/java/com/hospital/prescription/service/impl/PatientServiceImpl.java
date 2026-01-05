@@ -79,8 +79,10 @@ public class PatientServiceImpl implements PatientService {
         if (patientDTO.getFirstName() != null) existing.setFirstName(patientDTO.getFirstName());
         if (patientDTO.getLastName() != null) existing.setLastName(patientDTO.getLastName());
         if (patientDTO.getGender() != null) existing.setGender(patientDTO.getGender());
-        if (patientDTO.getDateOfBirth() != null) existing.setDateOfBirth(patientDTO.getDateOfBirth());
-        if (patientDTO.getAge() != null) existing.setAge(patientDTO.getAge());
+        if (patientDTO.getDateOfBirth() != null) {
+            existing.setDateOfBirth(patientDTO.getDateOfBirth());
+            existing.setAge(java.time.Period.between(patientDTO.getDateOfBirth(), java.time.LocalDate.now()).getYears());
+        }
         if (patientDTO.getContactNumber() != null) existing.setContactNumber(patientDTO.getContactNumber());
         if (patientDTO.getEmail() != null) existing.setEmail(patientDTO.getEmail());
         if (patientDTO.getAddress() != null) existing.setAddress(patientDTO.getAddress());
@@ -117,7 +119,9 @@ public class PatientServiceImpl implements PatientService {
         entity.setLastName(dto.getLastName());
         entity.setGender(dto.getGender());
         entity.setDateOfBirth(dto.getDateOfBirth());
-        entity.setAge(dto.getAge());
+        if (dto.getDateOfBirth() != null) {
+            entity.setAge(java.time.Period.between(dto.getDateOfBirth(), java.time.LocalDate.now()).getYears());
+        }
         entity.setContactNumber(dto.getContactNumber());
         entity.setEmail(dto.getEmail());
         entity.setAddress(dto.getAddress());

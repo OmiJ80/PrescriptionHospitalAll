@@ -114,7 +114,8 @@ public class PrescriptionServiceImpl implements PrescriptionService {
         dto.setId(prescription.getId());
         dto.setPrescriptionId(prescription.getPrescriptionId());
         dto.setPatientId(prescription.getPatient() != null ? prescription.getPatient().getId() : null);
-        dto.setDoctorId(prescription.getDoctor() != null ? prescription.getDoctor().getId() : null);
+        dto.setPatientName(prescription.getPatient() != null ?
+            prescription.getPatient().getFirstName() + " " + prescription.getPatient().getLastName() : "");
         dto.setVisitDate(prescription.getVisitDate());
         dto.setNotes(prescription.getNotes());
         dto.setPrescriptionItems(

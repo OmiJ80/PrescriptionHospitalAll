@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Form, Button, Container, Alert } from 'react-bootstrap';
 import { useNavigate, useParams } from 'react-router-dom';
 import api from '../../services/api';
@@ -21,13 +21,7 @@ const PatientForm = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   
-  useEffect(() => {
-    if (isEditMode) {
-      fetchPatient();
-    }
-  }, [id]);
-  
-  const fetchPatient = async () => {
+  const fetchPatient = useCallback(async () => {
     try {
       setLoading(true);
       const response = await api.getPatientById(id);
@@ -48,7 +42,13 @@ const PatientForm = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [id]);
+  
+  useEffect(() => {
+    if (isEditMode) {
+      fetchPatient();
+    }
+  }, [id, isEditMode, fetchPatient]);
   
   const handleChange = (e) => {
     const { name, value } = e.target;

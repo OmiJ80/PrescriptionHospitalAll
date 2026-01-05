@@ -29,10 +29,6 @@ public class Prescription {
     @JoinColumn(name = "patient_id")
     private Patient patient;
     
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "doctor_id")
-    private Doctor doctor;
-    
     private LocalDate visitDate;
     
     private String notes;
@@ -40,6 +36,13 @@ public class Prescription {
     @OneToMany(mappedBy = "prescription", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonManagedReference
     private List<PrescriptionItem> prescriptionItems = new ArrayList<>();
+    
+    @PrePersist
+    public void generatePrescriptionId() {
+        if (this.prescriptionId == null || this.prescriptionId.trim().isEmpty()) {
+            this.prescriptionId = "RX" + System.currentTimeMillis();
+        }
+    }
     
     // Manual getters and setters due to Lombok issues in build
     public Long getId() { return id; }
@@ -53,9 +56,6 @@ public class Prescription {
 
     public Patient getPatient() { return patient; }
     public void setPatient(Patient patient) { this.patient = patient; }
-
-    public Doctor getDoctor() { return doctor; }
-    public void setDoctor(Doctor doctor) { this.doctor = doctor; }
 
     public List<PrescriptionItem> getPrescriptionItems() { return prescriptionItems; }
     public void setPrescriptionItems(List<PrescriptionItem> prescriptionItems) { this.prescriptionItems = prescriptionItems; }
